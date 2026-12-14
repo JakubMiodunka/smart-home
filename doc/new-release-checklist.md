@@ -30,8 +30,15 @@ Add a new entry to [CHANGELOG.md](../../CHANGELOG.md) using the following templa
 
 ## UML Documentation
 
-1. Verify UML diagrams stored in [./swr/server/uml/src](./swr/server/uml/src) directory.
-2. Render PlantUML source code to SVG images and place them in in [uml/images](./swr/server/uml/images/) directory.
+1. Verify UML diagrams stored in [./swr/back-end/uml/src](./swr/back-end/uml/src) directory.
+2. Render PlantUML source code to SVG images and place them in in [uml/images](./swr/back-end/uml/images/) directory.
+
+## HTML Documentation
+
+1. Update HTML-based server codebase documentation placed in [./swr/back-end/html/](./swr/back-end/html/)
+using [DoxyGen](https://www.doxygen.nl/ "DoxyGen website").
+2. Update HTML-based firmware shared libraries codebase documentation placed in [./fwr/html/](./fwr/html/)
+using [DoxyGen](https://www.doxygen.nl/ "DoxyGen website").
 
 ## Text Documentation
 
@@ -40,13 +47,14 @@ Ensure the written documentation stored in [/doc](../doc/) is factually correct 
 ## Server codebase
 
 1. Ensure the development connection string stored in
-[RepositoriesConfiguration.cs](../swr/server/SmartHome.Server.Repositories/Configuration/RepositoriesConfiguration.cs)
+[RepositoriesConfiguration.cs](../swr/back-end/SmartHome.Server.Repositories/Configuration/RepositoriesConfiguration.cs)
 has been replaced with a generic placeholder.
 2. Verify the server application binds only to localhost in
-[launchSettings.json](../swr/server/SmartHome.Server.Main/Properties/launchSettings.json).
+[launchSettings.json](../swr/back-end/SmartHome.Server.Main/Properties/launchSettings.json).
 3. Verify that all client-facing API endpoints have call examples in
-[SmartHome.Server.Main.http](../swr/server/SmartHome.Server.Main/SmartHome.Server.Main.http).
-4. Check that the base URL in [SmartHome.Server.Main.http](../swr/server/SmartHome.Server.Main/SmartHome.Server.Main.http) points to localhost and the port specified in [launchSettings.json](../swr/server/SmartHome.Server.Main/Properties/launchSettings.json).
+[SmartHome.Server.Main.http](../swr/back-end/SmartHome.Server.Main/SmartHome.Server.Main.http).
+4. Check that the base URL in [SmartHome.Server.Main.http](../swr/back-end/SmartHome.Server.Main/SmartHome.Server.Main.http)
+points to localhost and the port specified in [launchSettings.json](../swr/back-end/SmartHome.Server.Main/Properties/launchSettings.json).
 5. Ensure all unit tests pass successfully.
 
 ## Firmware codebase

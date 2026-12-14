@@ -81,15 +81,18 @@ of cybersecurity to transition the system from a foundational prototype to a har
 * [`/fwr/src`](./fwr/src) - Source code dedicated to specific station firmware implementations.
 * [`/doc/fwr`](./doc/fwr/) - Documentation detailing the firmware development philosophy 
 and specific implementations for individual station types.
+* [`/doc/fwr/html/`](./doc/swr/back-end/html/) - HTML-based firmware shared libraries code documentation,
+automatically generated using [DoxyGen](https://www.doxygen.nl/ "DoxyGen website").
+View the content by opening [*index.html*](./doc/fwr/html/index.html) in Your browser of choice.
 
 ### Software
 
-* [`/swr/server`](./swr/server/) - Source code for the central server responsible for managing the system
+* [`/swr/back-end`](./swr/back-end/) - Source code for the central server responsible for managing the system
 and aggregating data from all components.
 Implemented in [C#](https://en.wikipedia.org/wiki/C_Sharp_(programming_language) "Wikipedia article") and ADO.NET.
-* [`/doc/swr/server/uml/img`](./doc/swr/server/uml/img/) - UML-based description of the current system architecture 
+* [`/doc/swr/back-end/uml/img`](./doc/swr/back-end/uml/img/) - UML-based description of the current system architecture 
 (component diagram) along with the class diagrams for each individual module.
-* [`/doc/swr/server/html/`](./doc/swr/server/html/) - HTML-based server code documentation, automatically generated using
+* [`/doc/swr/back-end/html/`](./doc/swr/back-end/html/) - HTML-based server code documentation, automatically generated using
 [DoxyGen](https://www.doxygen.nl/ "DoxyGen website"). View the content by opening
 [*index.html*](./doc/Server/html/index.html) in Your browser of choice.
 
@@ -110,16 +113,16 @@ The backend infrastructure requires instance of SQL Server 2025. For a streamlin
 to use [Docker](https://www.docker.com/ "Docker website") and [Official SQL Server Docker Image](https://hub.docker.com/_/microsoft-mssql-server).
 
 * Initialize your database instance by deploying the schema located in the
-[*SmartHome.Server.Main.sqlproj*](./swr/server/SmartHome.Server.Main/SmartHome.Server.Main.csproj).
+[*SmartHome.Server.Main.sqlproj*](./swr/back-end/SmartHome.Server.Main/SmartHome.Server.Main.csproj).
 It is recommended to use the *Publish* option in Visual Studio, ensuring that the *SQLCMD variables* 
 are adjusted to match your target *SQL Server* instance configuration.
 * Update the connection string within
-[*RepositoriesConfiguration.cs*](./swr/server/SmartHome.Server.Repositories/Configuration/RepositoriesConfiguration.cs)
+[*RepositoriesConfiguration.cs*](./swr/back-end/SmartHome.Server.Repositories/Configuration/RepositoriesConfiguration.cs)
 to match your SQL Server credentials.
 * The application is configured to bind to *localhost* by default. To enable communication with external hardware nodes,
-update the network interface settings in the [*launchSettings.json*](./swr/server/SmartHome.Server.Main/Properties/launchSettings.json)
+update the network interface settings in the [*launchSettings.json*](./swr/back-end/SmartHome.Server.Main/Properties/launchSettings.json)
 file to match your host's local IP address.
-* Build [*Server.slnx*](/swr/server/Server.slnx) and run new server instance.
+* Build [*Server.slnx*](./swr/back-end/Server.slnx) and run new server instance.
 * To accept network traffic from other devices, you may need to add an inbound rule to your network or system firewall for the application's port.
 
 Note: As this project is currently in development, file-oriented configuration management has not yet been implemented.
@@ -155,7 +158,7 @@ to route system log messages to the serial port for debugging.
 As the frontend interface is currently not available, all interactions with the server must be performed via direct API calls.
 You can use tools such as *cURL*, *Postman*, *Insomnia* or the built-in *Visual Studio* HTTP Client to communicate with the system.
 For specific request structures and endpoint examples, please inspect 
-the [*SmartHome.Server.Main.http*](./swr/server/SmartHome.Server.Main/SmartHome.Server.Main.http) file located in the repository.
+the [*SmartHome.Server.Main.http*](./swr/back-end/SmartHome.Server.Main/SmartHome.Server.Main.http) file located in the repository.
 
 ## Project versioning
 
