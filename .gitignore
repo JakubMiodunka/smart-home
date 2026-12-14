@@ -1,15 +1,19 @@
-# Firmware secrets.
-fwr/src/*/Secrets.cpp
-
-# Visual Studio cache directory.
+# IDE
 .vs/
 swr/.vs/
 swr/back-end/.vs/
 
-# Visual Studio Code cache directory.
 .vscode/
 
-# Directories used during application build.
+# Firmware
+fwr/src/*/Secrets.cpp
+
+# Front-end
+
+swr/front-end/node_modules
+swr/front-end/dist
+
+# Back-end
 swr/back-end/SmartHome.Server.Databases.Main/bin/
 swr/back-end/SmartHome.Server.Databases.Main/obj/
 swr/back-end/SmartHome.Server.Databases.Main/SmartHome.Server.Databases.Main.jfm
